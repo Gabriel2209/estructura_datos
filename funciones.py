@@ -72,10 +72,15 @@ def mostrar_cliente():
             print(cliente)    
 
 def buscar_cliente(nombre):
+   resultado = ''
    for c in CLIENTES:
        if c["nombre"] == nombre.lower():
-            return c
-   return None
+            resultado = c
+    
+   if resultado != "":
+        return print(f"\nClinete encontado \nResultados : {resultado}")
+   else :
+       return print("\n[!]-No se encontro el cliente-[!]")
     
 #---------PEDIDOS------------------
 def crear_pedido(nombre_cliente, nombre_producto):

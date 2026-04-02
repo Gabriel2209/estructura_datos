@@ -40,7 +40,7 @@ while True:
                 break
     elif op_menu == "2":
         op_submenu = ""
-        while op_submenu != 4:
+        while op_submenu != "4":
             print("\n[!] MENU DE CLIENTES [!]")
             print("[1] -> Registrar Cliente")
             print("[2] -> Buscar Cliente")
@@ -55,6 +55,40 @@ while True:
             elif op_submenu == "3":
                 fn.mostrar_cliente()
             elif op_submenu == "4":
+                print("[!] Saliendo al menu principal....")
+                time.sleep(1)
+                break
+    elif op_menu == "3":
+        op_submenu = ""
+        while op_submenu != "3":
+            print("\n[!] MENU DE PEDIDOS [!]")
+            print("[1] -> Crear Pedido")
+            print("[2] -> Procesar Pedido")
+            print("[3] -> Salir al menu principal")
+            op_submenu = input("\nOpcion: ")
+
+            if op_submenu == "1":
+                fn.crear_pedido(
+                    input("Ingrese el Nombre del cliente: "),
+                    input("Ingrese el Nombre del Producto: "),
+                )
+            elif op_submenu == "2":
+                fn.procesar_pedido()
+            elif op_submenu == "3":
+                print("[!] Saliendo al menu principal....")
+                time.sleep(1)
+                break
+    elif op_menu == "4":
+        op_submenu = ""
+        while op_submenu != "3":
+            print("\n[!] MENU DE AUDITORIA [!]")
+            print("[1] -> Mostrar Historia")
+            print("[2] -> Salir al menu principal")
+            op_submenu = input("\nOpcion: ")
+
+            if op_submenu == "1":
+                fn.mostrar_historico()
+            elif op_submenu == "2":
                 print("[!] Saliendo al menu principal....")
                 time.sleep(1)
                 break
