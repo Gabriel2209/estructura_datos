@@ -23,16 +23,17 @@ def mostrar_historico():
 #-----------PRODUCTOS----------------
 def registrar_producto(nombre, precio, stock):
     producto = {
-        "nombre": nombre.lower(),
+        "nombre": nombre,
         "precio": precio,
         "stock": stock
     }
     PRODUCTOS.append(producto)
+    print(f"\n[!] -> El producto {nombre}, Fue Registrado exitosamente \n[!] -> con un stock de: {stock}")
     guardar_historico(f"Producto registrado: {nombre}")
 
-registrar_producto('cama',150.99,5)
-registrar_producto('colchon',100.99,5)
-registrar_producto('sabanas',50.99,5)
+# registrar_producto('cama',150.99,5)
+# registrar_producto('colchon',100.99,5)
+# registrar_producto('sabanas',50.99,5)
 
 def mostrar_productos():
     if not PRODUCTOS:
@@ -42,10 +43,12 @@ def mostrar_productos():
             print(p)
     
 def buscar_productos(nombre):
+    
     for p in PRODUCTOS:
-        if p['nombre'] == nombre.lower():
-            return p            
+        if p['nombre'] == nombre:
+            return print(f"\nResultados: \n{p}")
     return None
+
 #---------CLIENTES------------------
 def crear_cliente(nvo_cliente):
     nombre = nvo_cliente.lower()
@@ -54,11 +57,12 @@ def crear_cliente(nvo_cliente):
         "nombre": nombre
     }
     CLIENTES.append(cliente)
+    print(f"\nCliente Registrado: {nombre}")
     guardar_historico(f"Cliente registrado: [{nombre}]")
 
-crear_cliente("Omar")
-crear_cliente("Yomilca")
-crear_cliente("Tatiana")
+# crear_cliente("Omar")
+# crear_cliente("Yomilca")
+# crear_cliente("Tatiana")
 
 def mostrar_cliente():
     if not CLIENTES:
@@ -73,7 +77,7 @@ def buscar_cliente(nombre):
             return c
    return None
     
-
+#---------PEDIDOS------------------
 def crear_pedido(nombre_cliente, nombre_producto):
     cliente = buscar_cliente(nombre_cliente)
     producto = buscar_productos(nombre_producto)
@@ -96,11 +100,11 @@ def crear_pedido(nombre_cliente, nombre_producto):
     COLA_PEDIDOS.append(pedido)
     guardar_historico(f"Pedido Creado: {nombre_cliente} - {nombre_producto}")
 
-crear_pedido('Omar', 'colchon')
-time.sleep(1)
-crear_pedido('Tatiana', 'Cama')
-time.sleep(1)
-crear_pedido('Yomilca', 'Sabanas')
+# crear_pedido('Omar', 'colchon')
+# time.sleep(1)
+# crear_pedido('Tatiana', 'Cama')
+# time.sleep(1)
+# crear_pedido('Yomilca', 'Sabanas')
 
 
 def procesar_pedido():
