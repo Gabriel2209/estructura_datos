@@ -60,11 +60,12 @@ while True:
                 break
     elif op_menu == "3":
         op_submenu = ""
-        while op_submenu != "3":
+        while op_submenu != "4":
             print("\n[!] MENU DE PEDIDOS [!]")
             print("[1] -> Crear Pedido")
             print("[2] -> Procesar Pedido")
-            print("[3] -> Salir al menu principal")
+            print("[3] -> Mostrar pedidos pendientes")
+            print("[4] -> Salir al menu principal")
             op_submenu = input("\nOpcion: ")
 
             if op_submenu == "1":
@@ -75,6 +76,8 @@ while True:
             elif op_submenu == "2":
                 fn.procesar_pedido()
             elif op_submenu == "3":
+                fn.mostrar_cola()
+            elif op_submenu == "4":
                 print("[!] Saliendo al menu principal....")
                 time.sleep(1)
                 break

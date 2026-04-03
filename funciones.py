@@ -31,9 +31,7 @@ def registrar_producto(nombre, precio, stock):
     print(f"\n[!] -> El producto {nombre}, Fue Registrado exitosamente \n[!] -> con un stock de: {stock}")
     guardar_historico(f"Producto registrado: {nombre}")
 
-# registrar_producto('cama',150.99,5)
-# registrar_producto('colchon',100.99,5)
-# registrar_producto('sabanas',50.99,5)
+
 
 def mostrar_productos():
     if not PRODUCTOS:
@@ -46,8 +44,8 @@ def buscar_productos(nombre):
     
     for p in PRODUCTOS:
         if p['nombre'] == nombre:
-            return print(f"\nResultados: \n{p}")
-    return None
+            return p
+    return {}
 
 #---------CLIENTES------------------
 def crear_cliente(nvo_cliente):
@@ -60,9 +58,7 @@ def crear_cliente(nvo_cliente):
     print(f"\nCliente Registrado: {nombre}")
     guardar_historico(f"Cliente registrado: [{nombre}]")
 
-# crear_cliente("Omar")
-# crear_cliente("Yomilca")
-# crear_cliente("Tatiana")
+
 
 def mostrar_cliente():
     if not CLIENTES:
@@ -72,21 +68,16 @@ def mostrar_cliente():
             print(cliente)    
 
 def buscar_cliente(nombre):
-   resultado = ''
    for c in CLIENTES:
        if c["nombre"] == nombre.lower():
-            resultado = c
+            return c
+   return {}
     
-   if resultado != "":
-        return print(f"\nClinete encontado \nResultados : {resultado}")
-   else :
-       return print("\n[!]-No se encontro el cliente-[!]")
     
 #---------PEDIDOS------------------
 def crear_pedido(nombre_cliente, nombre_producto):
     cliente = buscar_cliente(nombre_cliente)
     producto = buscar_productos(nombre_producto)
-    
     if not cliente:
         print("No existe el cliente")
         return
@@ -105,12 +96,11 @@ def crear_pedido(nombre_cliente, nombre_producto):
     COLA_PEDIDOS.append(pedido)
     guardar_historico(f"Pedido Creado: {nombre_cliente} - {nombre_producto}")
 
-# crear_pedido('Omar', 'colchon')
-# time.sleep(1)
-# crear_pedido('Tatiana', 'Cama')
-# time.sleep(1)
-# crear_pedido('Yomilca', 'Sabanas')
 
+def mostrar_cola():
+    for pedido in COLA_PEDIDOS:
+        print(f"Pedidos pendientes: {pedido}")
+    return None
 
 def procesar_pedido():
     if not COLA_PEDIDOS:
@@ -127,11 +117,17 @@ def procesar_pedido():
     guardar_historico(f"Pedido procesado: {pedido['id']}")
 
 # Pruebas #s
-#print(CLIENTES)
-# print('[!] -> Cola de pedidos \n',COLA_PEDIDOS)
-# print('\n[!] -> Lista de productos: \n',PRODUCTOS)
-# procesar_pedido()
-# procesar_pedido()
-# print('\n[!] -> cola de pedidos: \n',COLA_PEDIDOS)
-# print('\n[!] -> Lista de productos: \n',PRODUCTOS)
-#mostrar_historico()
+
+# crear_cliente("Omar")
+# crear_cliente("Yomilca")
+# crear_cliente("Tatiana")
+
+# registrar_producto('cama',150.99,5)
+# registrar_producto('colchon',100.99,5)
+# registrar_producto('sabanas',50.99,5)
+
+
+
+
+
+
