@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import funciones as fn
 
-# -------- PLACEHOLDER --------
+
 
 def placeholder(entry, texto):
     entry.insert(0, texto)
@@ -21,7 +21,7 @@ def placeholder(entry, texto):
     entry.bind("<FocusIn>", on_focus)
     entry.bind("<FocusOut>", on_blur)
 
-# -------- BOTON MODERNO --------
+
 
 def boton_moderno(parent, texto, color, comando):
     btn = tk.Button(parent, text=texto, bg=color, fg="white",
@@ -36,13 +36,13 @@ def boton_moderno(parent, texto, color, comando):
 
     return btn
 
-# -------- LIMPIAR --------
+
 
 def limpiar(*entries):
     for e in entries:
         e.delete(0, tk.END)
 
-# -------- ORDENAR TABLA --------
+
 
 def ordenar_tabla(tabla, col, reverse):
     data = [(tabla.set(k, col), k) for k in tabla.get_children("")]
@@ -53,7 +53,7 @@ def ordenar_tabla(tabla, col, reverse):
 
     tabla.heading(col, command=lambda: ordenar_tabla(tabla, col, not reverse))
 
-# -------- FUNCIONES --------
+
 
 def registrar_producto():
     try:
@@ -149,14 +149,14 @@ def actualizar_historial():
     for h in reversed(fn.PILA_HISTORIAL):
         tabla_historial.insert("", "end", values=(h,))
 
-# -------- VENTANA --------
+
 
 ventana = tk.Tk()
-ventana.title("Sistema Pro")
+ventana.title("sistema de gestion de pedidos")
 ventana.geometry("900x600")
 ventana.configure(bg="#020617")
 
-# -------- ESTILO (AQUI VA LO QUE TE FALTABA) --------
+
 
 style = ttk.Style()
 style.theme_use("clam")
@@ -177,12 +177,12 @@ style.configure("Treeview.Heading",
 style.map("Treeview.Heading",
     background=[("active", "#334155")])
 
-# -------- PESTAÑAS --------
+
 
 tabs = ttk.Notebook(ventana)
 tabs.pack(fill="both", expand=True)
 
-# -------- PRODUCTOS --------
+
 
 tab_prod = tk.Frame(tabs, bg="#020617")
 tabs.add(tab_prod, text="Productos")
@@ -209,7 +209,7 @@ for col in ("Nombre","Precio","Stock"):
 tabla_productos.pack(fill="both", expand=True)
 tabla_productos.bind("<<TreeviewSelect>>", seleccionar_producto)
 
-# -------- CLIENTES --------
+
 
 tab_cli = tk.Frame(tabs, bg="#020617")
 tabs.add(tab_cli, text="Clientes")
@@ -228,7 +228,7 @@ for col in ("ID","Nombre"):
 tabla_clientes.pack(fill="both", expand=True)
 tabla_clientes.bind("<<TreeviewSelect>>", seleccionar_cliente)
 
-# -------- PEDIDOS --------
+
 
 tab_ped = tk.Frame(tabs, bg="#020617")
 tabs.add(tab_ped, text="Pedidos")
@@ -252,7 +252,7 @@ for col in ("ID","Cliente","Producto"):
 tabla_pedidos.pack(fill="both", expand=True)
 tabla_pedidos.bind("<<TreeviewSelect>>", seleccionar_pedido)
 
-# -------- HISTORIAL --------
+
 
 tab_hist = tk.Frame(tabs, bg="#020617")
 tabs.add(tab_hist, text="Historial")
@@ -264,6 +264,6 @@ tabla_historial.heading("Accion", text="Acción")
 
 tabla_historial.pack(fill="both", expand=True)
 
-# -------- START --------
+
 
 ventana.mainloop()
