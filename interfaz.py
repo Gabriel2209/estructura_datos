@@ -11,7 +11,7 @@ def placeholder(entry, texto):
     def on_focus(e):
         if entry.get() == texto:
             entry.delete(0, tk.END)
-            entry.config(fg="white")
+            entry.config(fg="#e2e8f0")
 
     def on_blur(e):
         if entry.get() == "":
@@ -85,9 +85,13 @@ def seleccionar_producto(event):
         entry_stock.insert(0, valores[2])
 
 def crear_cliente():
-    fn.crear_cliente(entry_cliente.get())
-    actualizar_tabla_clientes()
-    limpiar(entry_cliente)
+    nvo_cliente = entry_cliente.get().lower()
+    if nvo_cliente:
+        fn.crear_cliente(nvo_cliente)
+        actualizar_tabla_clientes()
+        limpiar(entry_cliente)
+    else:
+        messagebox.showwarning("Aviso", "Ingrese el nombre del cliente.")
 
 def eliminar_cliente():
     seleccionado = tabla_clientes.selection()
@@ -105,16 +109,27 @@ def seleccionar_cliente(event):
         entry_cliente.insert(0, valores[1])
 
 def crear_pedido():
-    fn.crear_pedido(entry_pc.get(), entry_pp.get())
-    actualizar_tabla_pedidos()
-    limpiar(entry_pc, entry_pp)
+    ok = fn.crear_pedido(
+            entry_pc.get().lower(),
+            entry_pp.get().lower()
+        )
+    if ok:
+        actualizar_tabla_pedidos()
+        limpiar(entry_pc, entry_pp)
+        messagebox.showinfo("Ok", "Pedido Creado")
+    else:
+        messagebox.showerror("Error", "No se pudo crear el pedido.")
+
+    
 
 def eliminar_pedido():
     seleccionado = tabla_pedidos.selection()
     if not seleccionado:
         return
-    index = tabla_pedidos.index(seleccionado)
-    del fn.COLA_PEDIDOS[index]
+    item = seleccionado[0]
+    index = tabla_pedidos.index(item)
+    pedido = list(fn.COLA_PEDIDOS)[index]
+    fn.COLA_PEDIDOS.remove(pedido)
     actualizar_tabla_pedidos()
 
 def seleccionar_pedido(event):
@@ -126,8 +141,12 @@ def seleccionar_pedido(event):
         entry_pp.insert(0, valores[2])
 
 def procesar_pedido():
-    fn.procesar_pedido()
-    actualizar_tabla_pedidos()
+    ok = fn.procesar_pedido()
+    if ok:
+        actualizar_tabla_pedidos()
+        messagebox.showinfo("Ok", "Pedido procesado")
+    else:
+        messagebox.showwarning("Aviso", "No hay pedidos")
 
 def actualizar_tabla_productos():
     tabla_productos.delete(*tabla_productos.get_children())
